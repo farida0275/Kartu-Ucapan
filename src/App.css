@@ -1,0 +1,36 @@
+.bg-soft {
+  background:
+    radial-gradient(circle at top left, rgba(211, 184, 150, 0.25), transparent 35%),
+    radial-gradient(circle at bottom right, rgba(211, 184, 150, 0.25), transparent 35%),
+    #f8f1e8;
+}
+
+.font-script {
+  font-family: "Brush Script MT", cursive;
+}
+
+@keyframes slideDown {
+  0% {
+    transform: translateY(-45%);
+  }
+  100% {
+    transform: translateY(0%);
+  }
+}
+
+@keyframes slideUp {
+  0% {
+    transform: translateY(0%);
+  }
+  100% {
+    transform: translateY(-45%);
+  }
+}
+
+.animate-slide-down {
+  animation: slideDown 16s linear infinite alternate;
+}
+
+.animate-slide-up {
+  animation: slideUp 16s linear infinite alternate;
+}
