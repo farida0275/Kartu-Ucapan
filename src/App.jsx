@@ -109,7 +109,7 @@ const toggleMusic = () => {
         onClick={toggleMusic}
         className="fixed top-4 right-4 z-50 bg-white px-4 py-2 rounded-full shadow-lg text-sm font-medium text-[#9b7653]"
       >
-        {isPlaying ? "🎵 Music ON" : "🔇 Music OFF"}
+        {isPlaying ? "🎵" : "🔇"}
       </button>
     )}
 

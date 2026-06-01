@@ -18,10 +18,6 @@ function MainMenu({ onOpenMemory, onOpenLetter, onOpenAbout }) {
           <p className="text-sm mt-3 text-[#6b5d51]">
             Pilih menu di bawah ini untuk melihat kenangan dan pesan kesan.
           </p>
-
-          <p className="text-xs mt-2 text-[#9b7653] italic">
-            Klik ikon 🎵 di pojok kanan atas untuk memutar musik.
-          </p>
         </div>
 
         <div className="space-y-4">
