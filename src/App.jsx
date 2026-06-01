@@ -17,56 +17,56 @@ function App() {
   {
     id: 1,
     name: "Bu Nurul",
-    photo: "/members/BuNurul.png",
+    photo: `${import.meta.env.BASE_URL}members/BuNurul.png`,
     message:
       "Terima kasih atas bimbingan, arahan, dan ilmu yang telah Ibu berikan selama kami melaksanakan magang. Semoga Ibu selalu diberikan kesehatan dan keberkahan dalam setiap langkah.",
   },
   {
     id: 2,
     name: "Bu Lilik",
-    photo: "/members/BuLilik.png",
+    photo: `${import.meta.env.BASE_URL}members/BuLilik.png`,
     message:
       "Terima kasih atas perhatian, dukungan, dan pengalaman berharga yang telah diberikan kepada kami selama masa magang.",
   },
   {
     id: 3,
     name: "Bu Mimin",
-    photo: "/members/BuMimin.png",
+    photo: `${import.meta.env.BASE_URL}members/BuMimin.png`,
     message:
       "Terima kasih atas kesempatan belajar dan pengalaman yang sangat berarti bagi kami selama berada di Bappeda Litbang Ngawi.",
   },
   {
     id: 4,
     name: "Bu Vita",
-    photo: "/members/BuVita.png",
+    photo: `${import.meta.env.BASE_URL}members/BuVita.png`,
     message:
       "Terima kasih atas ilmu, arahan, dan motivasi yang telah diberikan. Semoga kebaikan Ibu selalu dibalas dengan keberkahan.",
   },
   {
     id: 5,
     name: "Pak Wahyu",
-    photo: "/members/PakWahyu.png",
+    photo: `${import.meta.env.BASE_URL}members/PakWahyu.png`  ,
     message:
       "Terima kasih atas bimbingan dan pengalaman berharga yang telah diberikan selama kami melaksanakan kegiatan magang.",
   },
   {
     id: 6,
     name: "Pak Edo",
-    photo: "/members/PakEdo.png",
+    photo: `${import.meta.env.BASE_URL}members/PakEdo.png`,
     message:
       "Terima kasih atas ilmu, arahan, serta kesempatan yang telah diberikan kepada kami untuk belajar dan berkembang selama masa magang.",
   },
 ];
 
   const memories = [
-    "/memories/foto1.jpeg",
-    "/memories/foto2.jpeg",
-    "/memories/foto3.jpeg",
-    "/memories/foto4.jpeg",
-    "/memories/foto5.jpeg",
-    "/memories/foto6.jpeg",
-    "/memories/foto7.jpeg",
-    "/memories/foto8.jpeg",
+    `${import.meta.env.BASE_URL}memories/foto1.jpeg`,
+    `${import.meta.env.BASE_URL}memories/foto2.jpeg`,
+    `${import.meta.env.BASE_URL}memories/foto3.jpeg`,
+    `${import.meta.env.BASE_URL}memories/foto4.jpeg`,
+    `${import.meta.env.BASE_URL}memories/foto5.jpeg`,
+    `${import.meta.env.BASE_URL}memories/foto6.jpeg`,
+    `${import.meta.env.BASE_URL}memories/foto7.jpeg`,
+    `${import.meta.env.BASE_URL}memories/foto8.jpeg`,
   ];
 
   const goBackToMenu = () => {

@@ -3,7 +3,7 @@ function LandingPage({ onStart }) {
     <section className="min-h-screen flex items-center justify-center px-6 py-10 bg-soft">
       <div className="w-full max-w-sm text-center relative">
         <img
-          src="/logo-ngawi.png"
+          src={`${import.meta.env.BASE_URL}logo-ngawi.png`}
           alt="Logo Ngawi"
           className="w-24 h-24 object-contain mx-auto mb-8"
         />
