@@ -35,7 +35,7 @@ function LetterDetail({ member, onBack }) {
           </p>
 
           <p className="text-right mt-8 text-sm text-[#7a6b5f]">
-            — Dari kami ♥
+            — Galuh Cantik ♥
           </p>
         </div>
       </div>

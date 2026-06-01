@@ -1,6 +1,5 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import "./App.css";
-
 import LandingPage from "./components/LandingPage";
 import MainMenu from "./components/MainMenu";
 import MemoryCard from "./components/MemoryCard";
@@ -13,48 +12,71 @@ function App() {
   const [page, setPage] = useState("landing");
   const [selectedMember, setSelectedMember] = useState(null);
 
+  const audioRef = useRef(null);
+const [isPlaying, setIsPlaying] = useState(false);
+
+const startMusic = () => {
+  if (audioRef.current && !isPlaying) {
+    audioRef.current.volume = 0.3;
+    audioRef.current.play();
+    setIsPlaying(true);
+  }
+};
+
+const toggleMusic = () => {
+  if (!audioRef.current) return;
+
+  if (isPlaying) {
+    audioRef.current.pause();
+  } else {
+    audioRef.current.play();
+  }
+
+  setIsPlaying(!isPlaying);
+};
+
  const members = [
   {
     id: 1,
     name: "Bu Nurul",
     photo: `${import.meta.env.BASE_URL}members/BuNurul.png`,
     message:
-      "Terima kasih atas bimbingan, arahan, dan ilmu yang telah Ibu berikan selama kami melaksanakan magang. Semoga Ibu selalu diberikan kesehatan dan keberkahan dalam setiap langkah.",
+      "Assalamu'alaikum Bu Nurul Cantiikk, Saya mau mengucapkan terima kasih yang sebesar-besarnya atas bimbingan, arahan, dan ilmu yang telah Ibu berikan selama saya melaksanakan magang. Semoga Ibu selalu diberikan kesehatan dan keberkahan dalam setiap langkahnya yaa. Dan semoga anak keduanya(saya gatau gimana nulis nama panggilannya bu. hhee) bisa segera lancar bahasa kromo Aamiin. Lopyuu Bu Nuruul ♥",
   },
   {
     id: 2,
     name: "Bu Lilik",
     photo: `${import.meta.env.BASE_URL}members/BuLilik.png`,
     message:
-      "Terima kasih atas perhatian, dukungan, dan pengalaman berharga yang telah diberikan kepada kami selama masa magang.",
+      "Assalamu'alaikum Bu Lilik Baiikkkk, Saya mau mengucapkan terima kasih yang sebesar-besarnya atas perhatian, dukungan, dan pengalaman berharga yang telah Ibu berikan selama saya melaksanakan magang. Semoga Ibu selalu diberikan kesehatan dan keberkahan dalam setiap langkahnya yaa. Dan semoga Anaknya makin ganteng dan sayang keluarga Aamiin. Lopyuu Bu Lilik ♥",
   },
   {
     id: 3,
     name: "Bu Mimin",
     photo: `${import.meta.env.BASE_URL}members/BuMimin.png`,
     message:
-      "Terima kasih atas kesempatan belajar dan pengalaman yang sangat berarti bagi kami selama berada di Bappeda Litbang Ngawi.",
+      "Assalamu'alaikum Bu Mimin Baiiiikkk, Saya mau mengucapkan terima kasih yang sebesar-besarnya atas bimbingan, arahan, dan ilmu yang telah Ibu berikan selama saya melaksanakan magang. Semoga Ibu selalu diberikan kesehatan dan keberkahan dalam setiap langkahnya yaa. Dan semoga Anaknya bisa meraih cita-cita yang diinginkan setinggi orangnyaa (doakan saya biar bisa tinggi juga ya bu) Aamiin. Lopyuu Bu Mimin ♥",
   },
   {
     id: 4,
     name: "Bu Vita",
     photo: `${import.meta.env.BASE_URL}members/BuVita.png`,
     message:
-      "Terima kasih atas ilmu, arahan, dan motivasi yang telah diberikan. Semoga kebaikan Ibu selalu dibalas dengan keberkahan.",
+      "Halloo Bu Vita Cantiikkk, Saya mau mengucapkan terima kasih yang sebesar-besarnya atas ilmu, arahan, dan motivasi yang telah Ibu berikan. Semoga kebaikan Ibu selalu dibalas dengan keberkahan. Dan semoga Anaknya makin Ganteng dan dapat menantu yang cantik juga Aamiin. Lopyuu Bu Vita ♥",
   },
   {
     id: 5,
     name: "Pak Wahyu",
     photo: `${import.meta.env.BASE_URL}members/PakWahyu.png`  ,
     message:
-      "Terima kasih atas bimbingan dan pengalaman berharga yang telah diberikan selama kami melaksanakan kegiatan magang.",
+      "Assalamu'alaikum Pak Wahyu Baiikkk, Saya mau mengucapkan terima kasih yang sebesar-besarnya atas bimbingan dan pengalaman berharga yang telah diberikan selama saya melaksanakan magang. Semoga Pak Wahyu selalu diberikan kesehatan dan keberkahan dalam setiap langkahnya yaa. Dan semoga makin akrab dengan anaknya yang.... (saya gatau pak cantik apa ganteng(hhee)) Aamiin. ",
   },
   {
     id: 6,
     name: "Pak Edo",
     photo: `${import.meta.env.BASE_URL}members/PakEdo.png`,
     message:
-      "Terima kasih atas ilmu, arahan, serta kesempatan yang telah diberikan kepada kami untuk belajar dan berkembang selama masa magang.",
+      "Assalamu'alaikum Pak Edo Ganteeng, Saya mau mengucapkan terima kasih yang sebesar-besarnya atas ilmu, arahan, serta kesempatan yang telah diberikan kepada saya untuk belajar dan berkembang selama masa magang. Semoga Pak Edo selalu diberikan kesehatan dan keberkahan dalam setiap langkahnya yaa. Dan semoga segera mendapat jodoh yang cantik, baik, pintar menabung (seperti saya) Aamiin. ",
   },
 ];
 
@@ -75,8 +97,32 @@ function App() {
   };
 
   return (
+  <>
+    <audio
+      ref={audioRef}
+      loop
+      src={`${import.meta.env.BASE_URL}music/background.mp3`}
+    />
+
+    {page !== "landing" && (
+      <button
+        onClick={toggleMusic}
+        className="fixed top-4 right-4 z-50 bg-white px-4 py-2 rounded-full shadow-lg text-sm font-medium text-[#9b7653]"
+      >
+        {isPlaying ? "🎵 Music ON" : "🔇 Music OFF"}
+      </button>
+    )}
+
     <main className="min-h-screen bg-[#f8f1e8] text-[#3f352c]">
-      {page === "landing" && <LandingPage onStart={() => setPage("menu")} />}
+
+      {page === "landing" && (
+        <LandingPage
+          onStart={() => {
+            startMusic();
+            setPage("menu");
+          }}
+        />
+      )}
 
       {page === "menu" && (
         <MainMenu
@@ -103,14 +149,23 @@ function App() {
       )}
 
       {page === "letter-detail" && selectedMember && (
-        <LetterDetail member={selectedMember} onBack={() => setPage("letter")} />
+        <LetterDetail
+          member={selectedMember}
+          onBack={() => setPage("letter")}
+        />
       )}
 
-      {page === "about" && <AboutUs onBack={goBackToMenu} />}
+      {page === "about" && (
+        <AboutUs onBack={goBackToMenu} />
+      )}
 
-      {page === "message" && <MessageBoard onBack={goBackToMenu} />}
+      {page === "message" && (
+        <MessageBoard onBack={goBackToMenu} />
+      )}
+
     </main>
-  );
+  </>
+);
 }
 
 export default App;
